@@ -187,7 +187,29 @@ values
 -- de score 7 schendt de check-regel op de kolom score (score between 1 and 5) waardoor volledige opdracht weigert
 	
 -- C3
-
+begin;
+update film
+set
+	rental_rate = rental_rate + 0.50
+where
+	rating = 'G'
+	AND rental_rate < 1;
+select
+	count(*) AS aantal_films
+from
+	film
+where
+	rating = 'G'
+	and rental_rate = 1.49;
+rollback;
+select
+	count(*) as aantal_films
+from
+	film
+where
+	rating = 'G'
+	and rental_rate = 1.49
+	
 	-- ============================================================
 	-- Deel D: Toelichting (schrijf je antwoorden als commentaar)
 	-- ============================================================
