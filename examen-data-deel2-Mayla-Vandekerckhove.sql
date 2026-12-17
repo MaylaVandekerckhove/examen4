@@ -204,7 +204,7 @@ where
 rollback;
 select
 	count(*) as aantal_films
-from
+FROM
 	film
 where
 	rating = 'G'
